@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Payment — AnimaBall — TrironGames</title>
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#B25C43" />
+<link rel="icon" href="/trirongames/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" href="/trirongames/assets/trirongames-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/trirongames/assets/css/tokens.css" />
+<link rel="stylesheet" href="/trirongames/assets/css/base.css" />
+<link rel="stylesheet" href="/trirongames/assets/css/components.css" />
+<link rel="stylesheet" href="/trirongames/assets/css/pages.css" />
+<script>
+  try {
+    var t = localStorage.getItem("triron-theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+</head>
+<body>
+
+<div class="decor" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+
+<header class="site-nav" id="site-nav"></header>
+
+<main>
+  <section class="wrap" style="padding: 48px 0; max-width: 640px;">
+    <h1 id="done-title">Payment received</h1>
+    <p id="done-text">Your gems are on the way. Go back to the AnimaBall tab: they arrive within a few seconds. You can close this tab.</p>
+    <p>No gems after a minute? Open Settings in the game and tap Restore purchases, or <a href="/trirongames/contact.html">contact us</a> with the email on your Stripe receipt.</p>
+  </section>
+</main>
+
+<script>
+  // Stripe sends the player here with ?paid=1 after paying and ?paid=0 after cancelling.
+  if (new URLSearchParams(location.search).get("paid") === "0") {
+    document.getElementById("done-title").textContent = "Payment cancelled";
+    document.getElementById("done-text").textContent = "Nothing was charged. You can close this tab and go back to AnimaBall.";
+  }
+</script>
+
+<footer id="site-footer"></footer>
+
+<script src="/trirongames/data/studio.js"></script>
+<script src="/trirongames/data/games.js"></script>
+<script>
+  window.PAGE = { base: "/trirongames/", kind: "studio", current: "" };
+</script>
+<script src="/trirongames/assets/js/site.js" defer></script>
+
+</body>
+</html>
