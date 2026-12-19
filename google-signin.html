@@ -41,7 +41,7 @@
   // Google returns the player here after signing in from the AnimaBall web build. The token goes back to the game
   // window, and only to an address on this list: anyone else could use it to sign in as the player.
   (function () {
-    var allowed = ["https://yuseres.github.io", "http://localhost:8080"];
+    var allowed = ["https://yuseres.github.io", "http://localhost:8090"];
     var answer = new URLSearchParams(location.hash.slice(1));
     history.replaceState(null, "", location.pathname);
     var state = answer.get("state") || "";
