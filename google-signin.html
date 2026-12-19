@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sign in — AnimaBall — TrironGames</title>
+<meta name="robots" content="noindex" />
+<meta name="referrer" content="no-referrer" />
+<meta name="theme-color" content="#B25C43" />
+<link rel="icon" href="/trirongames/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" href="/trirongames/assets/trirongames-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/trirongames/assets/css/tokens.css" />
+<link rel="stylesheet" href="/trirongames/assets/css/base.css" />
+<link rel="stylesheet" href="/trirongames/assets/css/components.css" />
+<link rel="stylesheet" href="/trirongames/assets/css/pages.css" />
+<script>
+  try {
+    var t = localStorage.getItem("triron-theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+</head>
+<body>
+
+<div class="decor" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+
+<header class="site-nav" id="site-nav"></header>
+
+<main>
+  <section class="wrap" style="padding: 48px 0; max-width: 640px;">
+    <h1 id="done-title">Signing in to AnimaBall</h1>
+    <p id="done-text">This window closes by itself.</p>
+    <p>Still here? Close this window and try again in the game, or <a href="/trirongames/contact.html">contact us</a>.</p>
+  </section>
+</main>
+
+<script>
+  // Google returns the player here after signing in from the AnimaBall web build. The token goes back to the game
+  // window, and only to an address on this list: anyone else could use it to sign in as the player.
+  (function () {
+    var allowed = ["https://yuseres.github.io", "http://localhost:8080"];
+    var answer = new URLSearchParams(location.hash.slice(1));
+    history.replaceState(null, "", location.pathname);
+    var state = answer.get("state") || "";
+    var origin = state.slice(state.indexOf(".") + 1);
+    if (window.opener && allowed.indexOf(origin) >= 0) {
+      window.opener.postMessage({ animaBallState: state, token: answer.get("id_token"), error: answer.get("error") }, origin);
+      window.close();
+    } else {
+      document.getElementById("done-title").textContent = "Sign-in didn't finish";
+      document.getElementById("done-text").textContent = "This page couldn't reach the game.";
+    }
+  })();
+</script>
+
+<footer id="site-footer"></footer>
+
+<script src="/trirongames/data/studio.js"></script>
+<script src="/trirongames/data/games.js"></script>
+<script>
+  window.PAGE = { base: "/trirongames/", kind: "studio", current: "" };
+</script>
+<script src="/trirongames/assets/js/site.js" defer></script>
+
+</body>
+</html>
